@@ -17,7 +17,7 @@ In this project we open up that model. We use **SHAP values** to see which featu
 
 **Source:** [CDC National Hospital Ambulatory Medical Care Survey (NHAMCS)](https://www.cdc.gov/nchs/nhamcs), Emergency Department data, 2022
 
-The **cleaned data is included** as `data/emergency_room_2022_clean.csv`. The original NHAMCS file is too large for GitHub, so it isn't in this repo. To rebuild the cleaned file from scratch, download the original from the CDC link above and save it as `data/emergency_department_2022.csv`.
+The **cleaned data is included** as `emergency_room_2022_clean.csv`. The original NHAMCS file is too large for GitHub, so it isn't in this repo. To rebuild the cleaned file from scratch, download the original from the CDC link above and save it as `emergency_department_2022.csv`.
 
 | | |
 |---|---|
@@ -55,23 +55,23 @@ The cleaned data is already included, so you can **start at step 2**. Run step 1
 ## What's in here
 
 ```
-data/       cleaned data (the original CDC file is too large, see Data above)
-src/        the four analysis files
-results/    model scores and the trained model
-figures/    charts used in the presentation
+data: cleaned data (the original CDC file is too large, see Data above)
+src: the four analysis files
+results: model scores and the trained model
+figures: charts used in the presentation
 ```
 
 | File | What it does |
 |---|---|
-| `data/emergency_room_2022_clean.csv` | Cleaned and recoded ED visits, ready for modeling |
-| `src/01_clean_prepare_data.ipynb` | Selects and renames the NHAMCS columns, recodes them into readable labels, and marks missing codes |
-| `src/02_model_check.py` | Drops columns not known at arrival, then compares a baseline, logistic regression, random forest and gradient boosting on an 80/20 split; saves gradient boosting |
-| `src/03_shap_analysis.ipynb` | Computes SHAP values on 500 test visits, ranks features, and splits importance into severity, patient profile and hospital/timing |
-| `src/04_feature_evidence.py` | Admission rate and count by triage level, chronic conditions and age group |
-| `results/model_check_results.csv` | Model comparison scores (slide 5) |
-| `results/gradient_boosting_model.pkl` | Trained gradient boosting model used for SHAP |
-| `results/model_features.pkl` | The 69 encoded feature names the model expects |
-| `figures/` | Charts from the presentation |
+| `emergency_room_2022_clean.csv` | Cleaned and recoded ED visits, ready for modeling |
+| `01_clean_prepare_data.ipynb` | Selects and renames the NHAMCS columns, recodes them into readable labels, and marks missing codes |
+| `02_model_check.py` | Drops columns not known at arrival, then compares a baseline, logistic regression, random forest and gradient boosting on an 80/20 split; saves gradient boosting |
+| `03_shap_analysis.ipynb` | Computes SHAP values on 500 test visits, ranks features, and splits importance into severity, patient profile and hospital/timing |
+| `04_feature_evidence.py` | Admission rate and count by triage level, chronic conditions and age group |
+| `model_check_results.csv` | Model comparison scores (slide 5) |
+| `gradient_boosting_model.pkl` | Trained gradient boosting model used for SHAP |
+| `model_features.pkl` | The 69 encoded feature names the model expects |
+| `figures` | Charts from the presentation |
 
 ## Team
 
